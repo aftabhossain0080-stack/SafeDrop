@@ -1,0 +1,252 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alternative &amp; Fallback Safe Options | SafeDrop MedGuide</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a3036b2d6a611085===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0B6A68',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#CCF0EC',
+        'on-primary-container': '#063D3C',
+        'secondary': '#3D6B68',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D9F0EC',
+        'on-secondary-container': '#133A38',
+        'mint-surface': '#E8F5F1',
+        'on-mint-surface': '#063D3C',
+        'surface': '#FFFFFF',
+        'on-surface': '#182221',
+        'surface-container-low': '#F3FAF8',
+        'surface-container': '#E8F5F1',
+        'surface-container-high': '#DCECE8',
+        'on-surface-variant': '#3D4F4D',
+        'outline': '#677A78',
+        'outline-variant': '#C2D6D2',
+        'warning': '#FF9F43',
+        'on-warning': '#181C1C',
+        'warning-container': '#FFF3E0',
+        'on-warning-container': '#7C3F00',
+        'danger': '#EF4444',
+        'on-danger': '#181C1C',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#991B1B',
+        'success': '#10B981',
+        'on-success': '#042F21',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#065F46',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-mint-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-mint-surface flex flex-col">
+
+    <!-- Top Bar -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-lg py-md flex items-center gap-md shadow-sm">
+      <a href="../dropoff-lookup/DropOffLookup.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Drop-Off Points" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-low text-on-surface border border-outline-variant shrink-0 hover:bg-surface-container transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <h1 class="font-headline text-title-lg text-on-surface text-balance" data-design-text-token="title-lg">Alternative &amp; Fallback Safe Options</h1>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-lg py-lg pb-3xl flex flex-col gap-lg">
+
+      <!-- Warning Banner (amber, illustrated) -->
+      <div role="alert" data-component-id="alert-info" data-component-type="alert" data-component-variant="warning" class="flex items-start gap-md rounded-md border border-warning bg-warning-container p-md text-on-warning-container shadow-sm">
+        <span class="material-symbols-outlined text-[22px] shrink-0 mt-xs" aria-hidden="true">warning</span>
+        <p class="font-body text-body-md text-pretty" data-design-text-token="body-md">
+          GreenCross Pharmacy bin is currently full. Please do not discard medicines in household waste. Try these safe recovery options:
+        </p>
+      </div>
+
+      <!-- Recovery Option 1 (Recommended — Best Alternative) -->
+      <section aria-labelledby="rec-heading" data-component-id="card-action-recommended" data-component-type="card" data-component-variant="action" class="rounded-md border-2 border-success bg-surface p-lg shadow-sm flex flex-col gap-md">
+        <header class="flex flex-col gap-xs">
+          <div class="flex items-center justify-between gap-sm">
+            <span class="inline-flex items-center gap-xs font-label text-label-sm text-on-success-container bg-success-container px-sm py-xs rounded-full" data-design-text-token="label-sm">Recommended</span>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">6 mins drive</span>
+          </div>
+          <h2 id="rec-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Next Nearest Verified Drop-Off Point</h2>
+        </header>
+
+        <p class="font-body text-body-lg text-on-surface tabular-nums" data-design-text-token="body-lg">
+          HealthPlus Take-Back Counter (1.1 km away • Open till 9:00 PM)
+        </p>
+
+        <!-- Visual Map Snippet with Route -->
+        <div class="rounded-sm border border-outline-variant overflow-hidden bg-surface-container-low">
+          <svg viewBox="0 0 320 104" class="w-full h-28 block" role="img" aria-label="Route from GreenCross Pharmacy to HealthPlus Take-Back Counter">
+            <rect width="320" height="104" fill="#F3FAF8"></rect>
+            <path d="M0 32 L320 42" stroke="#FFFFFF" stroke-width="6"></path>
+            <path d="M0 72 L320 64" stroke="#FFFFFF" stroke-width="5"></path>
+            <path d="M88 0 L98 104" stroke="#FFFFFF" stroke-width="6"></path>
+            <path d="M225 0 L218 104" stroke="#FFFFFF" stroke-width="6"></path>
+            <path d="M44 58 Q115 26 266 40" stroke="#0B6A68" stroke-width="3.5" stroke-dasharray="6 4" stroke-linecap="round" fill="none"></path>
+            <!-- Origin: GreenCross (Full) -->
+            <circle cx="44" cy="58" r="8" fill="#EF4444" stroke="#FFFFFF" stroke-width="2"></circle>
+            <rect x="12" y="14" width="78" height="18" rx="9" fill="#FEE2E2" stroke="#EF4444" stroke-width="1"></rect>
+            <text x="51" y="26" text-anchor="middle" font-family="Nunito, sans-serif" font-size="9" font-weight="700" fill="#991B1B">GreenCross (Full)</text>
+            <!-- Destination: HealthPlus (Open) -->
+            <circle cx="266" cy="40" r="9" fill="#10B981" stroke="#FFFFFF" stroke-width="2"></circle>
+            <rect x="218" y="14" width="90" height="18" rx="9" fill="#D1FAE5" stroke="#10B981" stroke-width="1"></rect>
+            <text x="263" y="26" text-anchor="middle" font-family="Nunito, sans-serif" font-size="9" font-weight="700" fill="#065F46">HealthPlus (Open)</text>
+            <!-- Floating Route Summary Pill -->
+            <rect x="49" y="72" width="222" height="22" rx="11" fill="#FFFFFF" stroke="#C2D6D2" stroke-width="1"></rect>
+            <text x="160" y="86.5" text-anchor="middle" font-family="Nunito, sans-serif" font-size="11" font-weight="700" fill="#065F46">6 mins drive • Open &amp; Accepting Syrups</text>
+          </svg>
+        </div>
+
+        <footer>
+          <button type="button" id="nav-alt-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-sm min-h-[48px] px-xl py-md rounded-full bg-primary text-on-primary font-label text-label-lg hover:opacity-95 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">explore</span>
+            <span data-design-text-token="label-lg">Get Directions &amp; Go There Now</span>
+          </button>
+          <p id="nav-alt-msg" hidden class="mt-sm font-body text-body-md text-on-success-container" data-design-text-token="body-md">
+            Navigation started: 1.1 km via Action Area I Main Rd.
+          </p>
+        </footer>
+      </section>
+
+      <!-- Recovery Option 2: Temporary Home Backup — Safe Fallback -->
+      <section aria-labelledby="storage-heading" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md border border-outline-variant bg-surface p-lg shadow-sm flex flex-col gap-md">
+        <header class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">home</span>
+          <h2 id="storage-heading" class="font-title text-title-md text-on-surface text-balance" data-design-text-token="title-md">If you cannot travel today: Safe Home Storage Checklist</h2>
+        </header>
+
+        <div class="flex flex-col gap-md">
+          <label class="flex items-center gap-md p-sm rounded-sm bg-surface-container-low cursor-pointer">
+            <input type="checkbox" checked class="h-5 w-5 rounded border-outline-variant text-primary focus:ring-primary">
+            <span class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+              Store in a tightly capped leak-proof pouch
+            </span>
+          </label>
+
+          <label class="flex items-center gap-md p-sm rounded-sm bg-surface-container-low cursor-pointer">
+            <input type="checkbox" checked class="h-5 w-5 rounded border-outline-variant text-primary focus:ring-primary">
+            <span class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+              Keep in a high, locked cabinet away from kids and pets
+            </span>
+          </label>
+
+          <!-- Toggle Switch (Active) -->
+          <div class="pt-xs border-t border-outline-variant">
+            <label data-component-id="toggle-label" data-component-type="toggle" data-component-variant="with-label" class="w-full flex items-center justify-between gap-md cursor-pointer">
+              <span class="inline-flex items-center gap-xs font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+                <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">notifications_active</span>
+                <span>Notify me when GreenCross bin has space</span>
+              </span>
+              <button type="button" id="notify-toggle" role="switch" aria-checked="true" class="relative inline-flex h-7 w-12 shrink-0 items-center rounded-full bg-primary p-xs transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="toggle-thumb inline-block h-5 w-5 translate-x-5 rounded-full bg-surface transition-transform duration-state-change"></span>
+              </button>
+            </label>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Action -->
+    <footer class="sticky bottom-0 z-20 bg-surface border-t border-outline-variant px-lg py-md shadow-sm">
+      <a href="../home-quick-lookup/HomeQuickLookup.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-sm min-h-[48px] px-xl py-md rounded-full bg-primary text-on-primary font-label text-label-lg hover:opacity-95 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+        <span data-design-text-token="label-lg">Confirm &amp; Return to Home Screen</span>
+      </a>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const navBtn = document.getElementById('nav-alt-btn');
+      const navMsg = document.getElementById('nav-alt-msg');
+      if (navBtn && navMsg) {
+        navBtn.addEventListener('click', () => {
+          navMsg.hidden = false;
+        });
+      }
+
+      const toggle = document.getElementById('notify-toggle');
+      if (toggle) {
+        toggle.addEventListener('click', () => {
+          const isChecked = toggle.getAttribute('aria-checked') === 'true';
+          toggle.setAttribute('aria-checked', String(!isChecked));
+          const thumb = toggle.querySelector('.toggle-thumb');
+          if (!isChecked) {
+            toggle.classList.remove('bg-surface-container-high');
+            toggle.classList.add('bg-primary');
+            thumb.classList.add('translate-x-5');
+          } else {
+            toggle.classList.remove('bg-primary');
+            toggle.classList.add('bg-surface-container-high');
+            thumb.classList.remove('translate-x-5');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

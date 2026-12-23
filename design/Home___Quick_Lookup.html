@@ -1,0 +1,389 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SafeDrop MedGuide — Home &amp; Quick Lookup</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a3036b2d6a611085===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0B6A68',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#CCF0EC',
+        'on-primary-container': '#063D3C',
+        'secondary': '#3D6B68',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D9F0EC',
+        'on-secondary-container': '#133A38',
+        'mint-surface': '#E8F5F1',
+        'on-mint-surface': '#063D3C',
+        'surface': '#FFFFFF',
+        'on-surface': '#182221',
+        'surface-container-low': '#F3FAF8',
+        'surface-container': '#E8F5F1',
+        'surface-container-high': '#DCECE8',
+        'on-surface-variant': '#3D4F4D',
+        'outline': '#677A78',
+        'outline-variant': '#C2D6D2',
+        'warning': '#FF9F43',
+        'on-warning': '#181C1C',
+        'warning-container': '#FFF3E0',
+        'on-warning-container': '#7C3F00',
+        'danger': '#EF4444',
+        'on-danger': '#181C1C',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#991B1B',
+        'success': '#10B981',
+        'on-success': '#042F21',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#065F46',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-mint-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-mint-surface flex flex-col">
+
+    <!-- Top Bar -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-lg py-md flex flex-col gap-sm shadow-sm">
+      <div class="flex items-center justify-between gap-sm">
+        <div class="flex items-center gap-sm">
+          <!-- Friendly Green Leaf + Pill Logo -->
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-primary-container text-primary shrink-0">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M17 3C12 3 7 6.5 5 12C3.8 15.3 4.5 18.8 6.5 20.5C8.5 18.5 11.5 15.5 14 12C11.5 14 8.5 16.5 7 18.5C9.8 19.2 13.5 18 16.5 14.5C19.5 11 20 6 17 3Z" fill="#10B981"></path>
+              <rect x="11.5" y="9.5" width="9" height="4.5" rx="2.25" transform="rotate(-35 11.5 9.5)" fill="#0B6A68"></rect>
+            </svg>
+          </span>
+          <span class="font-headline text-title-md text-on-surface tracking-tight whitespace-nowrap" data-design-text-token="title-md">SafeDrop</span>
+        </div>
+
+        <!-- Role Toggle Pill -->
+        <nav aria-label="Role switcher" class="inline-flex items-center rounded-full bg-surface-container p-xs border border-outline-variant shrink-0">
+          <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">person</span>
+            <span>Caregiver</span>
+          </span>
+          <a href="../operator-dashboard/OperatorDashboard.html" class="inline-flex items-center gap-xs px-sm py-xs rounded-full text-on-surface-variant font-label text-label-sm hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">storefront</span>
+            <span>Operator</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Language Selector Row -->
+      <div class="flex items-center justify-between gap-sm">
+        <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">SafeDrop MedGuide</span>
+        <div role="group" aria-label="Language selection" class="inline-flex items-center rounded-full border border-outline-variant bg-surface-container-low p-xs">
+          <button type="button" data-lang="en" class="lang-btn px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">EN</span>
+          </button>
+          <button type="button" data-lang="bn" class="lang-btn px-sm py-xs rounded-full text-on-surface-variant font-label text-label-sm hover:text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">বাংলা</span>
+          </button>
+          <button type="button" data-lang="hi" class="lang-btn px-sm py-xs rounded-full text-on-surface-variant font-label text-label-sm hover:text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">हिंदी</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-lg py-lg pb-3xl flex flex-col gap-lg">
+
+      <!-- Warm Welcome Card with Illustration -->
+      <section data-component-id="card-welcome" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-surface border border-outline-variant shadow-sm overflow-hidden flex flex-col">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCeE8USwCqqkSUEFXDYyqUYmT5dpUSq41Lnc_6ihv9poprobeALosve7wyzIgNS6tdBRpe7E8BTnn3-g0K2MwGcGUl6d06M26vHtRw-VUtUJSv9k7DY-XDZTl3S4bUv4M1SEj2Iztlt2Mgu2IktoAFN11kHjOuoHclPZmFd1soK1Ii8H1_BCmpMiUlDw0GYP_gPFEGQZC4jsN9xbT-bYLCWJ5-AB2BBhFTX5HHqVIInoTRNqC4mMBSke1ZzEiEVvWY" alt="Friendly Indian family at home safely sorting a medicine cabinet" class="w-full h-36 object-cover" data-stitch-original-src="4c700bb69576dd1e===../../images/family_medicine_cabinet.jpg">
+        <div class="p-lg flex flex-col gap-xs">
+          <h1 class="font-headline text-title-lg text-on-surface text-balance" data-design-text-token="title-lg" id="welcome-heading">
+            Secure Your Home — Safely Dispose Unused Medicines
+          </h1>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md" id="welcome-sub">
+            Quick, local, and eco-friendly drop-off steps.
+          </p>
+        </div>
+      </section>
+
+      <!-- Disclaimer Banner (warm amber-tinted) -->
+      <div role="alert" data-component-id="alert-info" data-component-type="alert" data-component-variant="warning" class="flex items-start gap-md rounded-md border border-warning bg-warning-container p-md text-on-warning-container shadow-sm">
+        <span class="material-symbols-outlined text-[20px] shrink-0 mt-xs" aria-hidden="true">warning</span>
+        <p class="font-body text-body-md text-pretty" data-design-text-token="body-md" id="disclaimer-copy">
+          For Safe Disposal Only • Not Medical Advice • Never start or stop prescribed medicines without consulting your doctor.
+        </p>
+      </div>
+
+      <!-- Step 1 Section: Your Area PIN Code -->
+      <section aria-labelledby="step1-heading" class="rounded-md bg-surface border border-outline-variant p-lg shadow-sm flex flex-col gap-sm">
+        <div class="flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">location_on</span>
+            <h2 id="step1-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Your Area PIN Code</h2>
+          </div>
+          <button type="button" id="gps-btn" class="inline-flex items-center gap-xs text-primary font-label text-label-sm hover:underline">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">my_location</span>
+            <span data-design-text-token="label-sm">Detect Current Location</span>
+          </button>
+        </div>
+
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="w-full flex flex-col gap-xs">
+          <span class="sr-only" data-design-text-token="label-md">Your Area PIN Code</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined text-[20px] text-primary absolute left-md pointer-events-none">pin_drop</span>
+            <input id="pin-input" type="text" value="700156 (New Town, Kolkata)" inputmode="numeric" class="w-full min-h-[48px] rounded border border-outline-variant bg-surface-container-low pl-3xl pr-lg py-sm font-body text-body-lg text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20">
+          </div>
+        </label>
+      </section>
+
+      <!-- Step 2 Section: Select Medicine Form to Dispose (2x2 Visual Card Grid) -->
+      <section aria-labelledby="step2-heading" class="flex flex-col gap-md">
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">medication</span>
+          <h2 id="step2-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Select Medicine Form to Dispose</h2>
+        </div>
+
+        <div class="grid grid-cols-2 gap-md items-stretch">
+          <!-- Card 1: Tablets & Capsules -->
+          <button type="button" data-form="tablets" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" aria-pressed="false" class="form-card h-full rounded-md border border-outline-variant bg-surface p-lg shadow-sm flex flex-col items-start justify-between gap-md text-left transition-colors duration-state-change hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="w-full flex items-center justify-between">
+              <span class="inline-flex items-center justify-center w-11 h-11 rounded bg-surface-container-low">
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                  <rect x="4" y="5" width="20" height="18" rx="3" fill="#CCF0EC" stroke="#0B6A68" stroke-width="1.5"></rect>
+                  <circle cx="10" cy="11" r="2.2" fill="#FF9F43"></circle>
+                  <circle cx="18" cy="11" r="2.2" fill="#FF9F43"></circle>
+                  <circle cx="10" cy="17" r="2.2" fill="#10B981"></circle>
+                  <circle cx="18" cy="17" r="2.2" fill="#10B981"></circle>
+                </svg>
+              </span>
+              <span class="selected-pill hidden items-center gap-xs px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                <span class="material-symbols-outlined text-[13px]" aria-hidden="true">check</span>
+                <span data-design-text-token="label-sm">Selected</span>
+              </span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Tablets &amp; Capsules</span>
+              <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Blister strips &amp; pills</span>
+            </div>
+          </button>
+
+          <!-- Card 2: Liquid Syrups (SELECTED) -->
+          <button type="button" data-form="syrups" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" aria-pressed="true" class="form-card h-full rounded-md border-2 border-primary bg-surface p-lg shadow-sm flex flex-col items-start justify-between gap-md text-left transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="w-full flex items-center justify-between gap-xs">
+              <span class="inline-flex items-center justify-center w-11 h-11 rounded bg-primary-container">
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                  <rect x="10" y="3" width="6" height="3" rx="1" fill="#0B6A68"></rect>
+                  <path d="M9 7H17L19 11V23C19 24.1 18.1 25 17 25H9C7.9 25 7 24.1 7 23V11L9 7Z" fill="#FF9F43" stroke="#0B6A68" stroke-width="1.5"></path>
+                  <rect x="9" y="13" width="8" height="6" rx="1" fill="#FFFFFF"></rect>
+                  <path d="M21 18H25L24 24H22L21 18Z" fill="#CCF0EC" stroke="#0B6A68" stroke-width="1.2"></path>
+                </svg>
+              </span>
+              <span class="selected-pill inline-flex items-center gap-xs px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                <span class="material-symbols-outlined text-[13px]" aria-hidden="true">check</span>
+                <span data-design-text-token="label-sm">Selected</span>
+              </span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <span class="font-title text-title-md text-primary" data-design-text-token="title-md">Liquid Syrups</span>
+              <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Bottles &amp; measuring caps</span>
+            </div>
+          </button>
+
+          <!-- Card 3: Creams & Ointments -->
+          <button type="button" data-form="ointments" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" aria-pressed="false" class="form-card h-full rounded-md border border-outline-variant bg-surface p-lg shadow-sm flex flex-col items-start justify-between gap-md text-left transition-colors duration-state-change hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="w-full flex items-center justify-between">
+              <span class="inline-flex items-center justify-center w-11 h-11 rounded bg-surface-container-low">
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                  <path d="M6 19L17 8L21 12L10 23H6V19Z" fill="#CCF0EC" stroke="#0B6A68" stroke-width="1.5"></path>
+                  <rect x="19" y="5" width="4" height="5" rx="1" transform="rotate(45 19 5)" fill="#FF9F43"></rect>
+                </svg>
+              </span>
+              <span class="selected-pill hidden items-center gap-xs px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                <span class="material-symbols-outlined text-[13px]" aria-hidden="true">check</span>
+                <span data-design-text-token="label-sm">Selected</span>
+              </span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Creams &amp; Ointments</span>
+              <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Squeeze tubes &amp; gels</span>
+            </div>
+          </button>
+
+          <!-- Card 4: Inhalers & Syringes/Sharps -->
+          <button type="button" data-form="inhalers" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" aria-pressed="false" class="form-card h-full rounded-md border border-outline-variant bg-surface p-lg shadow-sm flex flex-col items-start justify-between gap-md text-left transition-colors duration-state-change hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="w-full flex items-center justify-between">
+              <span class="inline-flex items-center justify-center w-11 h-11 rounded bg-surface-container-low">
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                  <path d="M11 5H17V17L21 20V23H11V5Z" fill="#D1FAE5" stroke="#0B6A68" stroke-width="1.5"></path>
+                  <rect x="12" y="3" width="4" height="3" rx="1" fill="#0B6A68"></rect>
+                  <path d="M6 10L9 13M7.5 11.5L4 15" stroke="#EF4444" stroke-width="1.5" stroke-linecap="round"></path>
+                </svg>
+              </span>
+              <span class="selected-pill hidden items-center gap-xs px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                <span class="material-symbols-outlined text-[13px]" aria-hidden="true">check</span>
+                <span data-design-text-token="label-sm">Selected</span>
+              </span>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Inhalers &amp; Sharps</span>
+              <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Pumps &amp; capped syringes</span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Sticky Action -->
+    <footer class="sticky bottom-0 z-20 bg-surface border-t border-outline-variant px-lg py-md shadow-sm">
+      <a href="../disposal-guidance-syrups/DisposalGuidanceSyrups.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-sm min-h-[48px] px-xl py-md rounded-full bg-primary text-on-primary font-label text-label-lg shadow-sm transition-colors duration-state-change hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+        <span data-design-text-token="label-lg" id="cta-label">Find Safe Disposal Steps</span>
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+      </a>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const formCards = document.querySelectorAll('.form-card');
+      formCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          formCards.forEach((c) => {
+            c.setAttribute('aria-pressed', 'false');
+            c.classList.remove('border-2', 'border-primary');
+            c.classList.add('border', 'border-outline-variant');
+            const pill = c.querySelector('.selected-pill');
+            pill.classList.remove('inline-flex');
+            pill.classList.add('hidden');
+            const title = c.querySelector('.font-title');
+            title.classList.remove('text-primary');
+            title.classList.add('text-on-surface');
+          });
+          card.setAttribute('aria-pressed', 'true');
+          card.classList.remove('border', 'border-outline-variant');
+          card.classList.add('border-2', 'border-primary');
+          const pill = card.querySelector('.selected-pill');
+          pill.classList.remove('hidden');
+          pill.classList.add('inline-flex');
+          const title = card.querySelector('.font-title');
+          title.classList.remove('text-on-surface');
+          title.classList.add('text-primary');
+        });
+      });
+
+      const translations = {
+        en: {
+          welcome: 'Secure Your Home — Safely Dispose Unused Medicines',
+          sub: 'Quick, local, and eco-friendly drop-off steps.',
+          disclaimer: 'For Safe Disposal Only • Not Medical Advice • Never start or stop prescribed medicines without consulting your doctor.',
+          step1: 'Your Area PIN Code',
+          step2: 'Select Medicine Form to Dispose',
+          cta: 'Find Safe Disposal Steps'
+        },
+        bn: {
+          welcome: 'আপনার ঘর সুরক্ষিত রাখুন — অব্যবহৃত ওষুধ নিরাপদে নিষ্পত্তি করুন',
+          sub: 'দ্রুত, স্থানীয় এবং পরিবেশবান্ধব ড্রপ-অফ ধাপ।',
+          disclaimer: 'শুধুমাত্র নিরাপদ নিষ্পত্তির জন্য • চিকিৎসকের পরামর্শ নয় • ডাক্তারের পরামর্শ ছাড়া ওষুধ শুরু বা বন্ধ করবেন না।',
+          step1: 'আপনার এলাকার পিন কোড',
+          step2: 'নিষ্পত্তির জন্য ওষুধের ধরন বেছে নিন',
+          cta: 'নিরাপদ নিষ্পত্তির ধাপ দেখুন'
+        },
+        hi: {
+          welcome: 'अपने घर को सुरक्षित रखें — बची हुई दवाएं सुरक्षित निपटाएं',
+          sub: 'त्वरित, स्थानीय और पर्यावरण-अनुकूल ड्रॉप-ऑफ़ चरण।',
+          disclaimer: 'केवल सुरक्षित निपटान के लिए • चिकित्सा सलाह नहीं • डॉक्टर से पूछे बिना कोई भी दवा शुरू या बंद न करें।',
+          step1: 'आपका क्षेत्र पिन कोड',
+          step2: 'निपटान के लिए दवा का रूप चुनें',
+          cta: 'सुरक्षित निपटान चरण खोजें'
+        }
+      };
+
+      const langBtns = document.querySelectorAll('.lang-btn');
+      langBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          langBtns.forEach((b) => {
+            b.classList.remove('bg-primary-container', 'text-on-primary-container');
+            b.classList.add('text-on-surface-variant');
+          });
+          btn.classList.remove('text-on-surface-variant');
+          btn.classList.add('bg-primary-container', 'text-on-primary-container');
+          const t = translations[btn.dataset.lang] || translations.en;
+          document.getElementById('welcome-heading').textContent = t.welcome;
+          document.getElementById('welcome-sub').textContent = t.sub;
+          document.getElementById('disclaimer-copy').textContent = t.disclaimer;
+          document.getElementById('step1-heading').textContent = t.step1;
+          document.getElementById('step2-heading').textContent = t.step2;
+          document.getElementById('cta-label').textContent = t.cta;
+        });
+      });
+
+      const gpsBtn = document.getElementById('gps-btn');
+      const pinInput = document.getElementById('pin-input');
+      if (gpsBtn && pinInput) {
+        gpsBtn.addEventListener('click', () => {
+          pinInput.value = '700156 (New Town, Kolkata)';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

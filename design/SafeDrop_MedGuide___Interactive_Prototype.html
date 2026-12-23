@@ -1,0 +1,1091 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SafeDrop MedGuide — Interactive Prototype</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a3036b2d6a611085===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0B6A68',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#CCF0EC',
+        'on-primary-container': '#063D3C',
+        'secondary': '#3D6B68',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D9F0EC',
+        'on-secondary-container': '#133A38',
+        'mint-surface': '#E8F5F1',
+        'on-mint-surface': '#063D3C',
+        'surface': '#FFFFFF',
+        'on-surface': '#182221',
+        'surface-container-low': '#F3FAF8',
+        'surface-container': '#E8F5F1',
+        'surface-container-high': '#DCECE8',
+        'on-surface-variant': '#3D4F4D',
+        'outline': '#677A78',
+        'outline-variant': '#C2D6D2',
+        'warning': '#FF9F43',
+        'on-warning': '#181C1C',
+        'warning-container': '#FFF3E0',
+        'on-warning-container': '#7C3F00',
+        'danger': '#EF4444',
+        'on-danger': '#181C1C',
+        'danger-container': '#FEE2E2',
+        'on-danger-container': '#991B1B',
+        'success': '#10B981',
+        'on-success': '#042F21',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#065F46',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-mint-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-mint-surface flex flex-col">
+
+    <!-- ==================== VIEW 1: HOME & QUICK LOOKUP ==================== -->
+    <div id="view-home" class="screen-view min-h-screen flex flex-col">
+      <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-lg py-md flex flex-col gap-sm shadow-sm">
+        <div class="flex items-center justify-between gap-sm">
+          <div class="flex items-center gap-sm">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-primary-container text-primary shrink-0">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M17 3C12 3 7 6.5 5 12C3.8 15.3 4.5 18.8 6.5 20.5C8.5 18.5 11.5 15.5 14 12C11.5 14 8.5 16.5 7 18.5C9.8 19.2 13.5 18 16.5 14.5C19.5 11 20 6 17 3Z" fill="#10B981"></path>
+                <rect x="11.5" y="9.5" width="9" height="4.5" rx="2.25" transform="rotate(-35 11.5 9.5)" fill="#0B6A68"></rect>
+              </svg>
+            </span>
+            <span class="font-headline text-title-md text-on-surface tracking-tight whitespace-nowrap" data-design-text-token="title-md">SafeDrop</span>
+          </div>
+
+          <nav aria-label="Role switcher" class="inline-flex items-center rounded-full bg-surface-container p-xs border border-outline-variant shrink-0">
+            <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">person</span>
+              <span>Caregiver</span>
+            </span>
+            <button type="button" data-nav="view-operator" class="inline-flex items-center gap-xs px-sm py-xs rounded-full text-on-surface-variant font-label text-label-sm hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">storefront</span>
+              <span>Operator</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="flex items-center justify-between gap-sm">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">SafeDrop MedGuide</span>
+          <div role="group" aria-label="Language selection" class="inline-flex items-center rounded-full border border-outline-variant bg-surface-container-low p-xs">
+            <button type="button" data-lang="en" class="lang-btn px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">EN</span>
+            </button>
+            <button type="button" data-lang="bn" class="lang-btn px-sm py-xs rounded-full text-on-surface-variant font-label text-label-sm hover:text-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">বাংলা</span>
+            </button>
+            <button type="button" data-lang="hi" class="lang-btn px-sm py-xs rounded-full text-on-surface-variant font-label text-label-sm hover:text-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">हिंदी</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 px-lg py-lg pb-3xl flex flex-col gap-lg">
+        <section class="rounded-md bg-surface border border-outline-variant shadow-sm overflow-hidden flex flex-col">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCeE8USwCqqkSUEFXDYyqUYmT5dpUSq41Lnc_6ihv9poprobeALosve7wyzIgNS6tdBRpe7E8BTnn3-g0K2MwGcGUl6d06M26vHtRw-VUtUJSv9k7DY-XDZTl3S4bUv4M1SEj2Iztlt2Mgu2IktoAFN11kHjOuoHclPZmFd1soK1Ii8H1_BCmpMiUlDw0GYP_gPFEGQZC4jsN9xbT-bYLCWJ5-AB2BBhFTX5HHqVIInoTRNqC4mMBSke1ZzEiEVvWY" alt="Friendly Indian family at home safely sorting a medicine cabinet" class="w-full h-36 object-cover" data-stitch-original-src="4c700bb69576dd1e===../../images/family_medicine_cabinet.jpg">
+          <div class="p-lg flex flex-col gap-xs">
+            <h1 class="font-headline text-title-lg text-on-surface text-balance" data-design-text-token="title-lg" id="welcome-heading">
+              Secure Your Home — Safely Dispose Unused Medicines
+            </h1>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md" id="welcome-sub">
+              Quick, local, and eco-friendly drop-off steps.
+            </p>
+          </div>
+        </section>
+
+        <div role="alert" data-component-id="alert-info" data-component-type="alert" data-component-variant="warning" class="flex items-start gap-md rounded-md border border-warning bg-warning-container p-md text-on-warning-container shadow-sm">
+          <span class="material-symbols-outlined text-[20px] shrink-0 mt-xs" aria-hidden="true">warning</span>
+          <p class="font-body text-body-md text-pretty" data-design-text-token="body-md" id="disclaimer-copy">
+            For Safe Disposal Only • Not Medical Advice • Never start or stop prescribed medicines without consulting your doctor.
+          </p>
+        </div>
+
+        <section aria-labelledby="step1-heading" class="rounded-md bg-surface border border-outline-variant p-lg shadow-sm flex flex-col gap-sm">
+          <div class="flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">location_on</span>
+              <h2 id="step1-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Your Area PIN Code</h2>
+            </div>
+            <button type="button" id="gps-btn" class="inline-flex items-center gap-xs text-primary font-label text-label-sm hover:underline">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">my_location</span>
+              <span data-design-text-token="label-sm">Detect Current Location</span>
+            </button>
+          </div>
+
+          <label class="w-full flex flex-col gap-xs">
+            <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Your Area PIN Code</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-[20px] text-primary absolute left-md pointer-events-none">pin_drop</span>
+              <input id="pin-input" type="text" value="700156 (New Town, Kolkata)" inputmode="numeric" class="w-full min-h-[48px] rounded border border-outline-variant bg-surface-container-low pl-3xl pr-lg py-sm font-body text-body-lg text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20">
+            </div>
+            <span id="gps-status" hidden class="font-label text-label-sm text-on-success-container" data-design-text-token="label-sm">Detected PIN 700156 (New Town, Kolkata)</span>
+          </label>
+        </section>
+
+        <section aria-labelledby="step2-heading" class="flex flex-col gap-md">
+          <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">medication</span>
+            <h2 id="step2-heading" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Select Medicine Form to Dispose</h2>
+          </div>
+
+          <div class="grid grid-cols-2 gap-md items-stretch">
+            <button type="button" data-form="tablets" aria-pressed="false" class="form-card h-full rounded-md border border-outline-variant bg-surface p-lg shadow-sm flex flex-col items-start justify-between gap-md text-left transition-colors duration-state-change hover:bg-surface-container-low">
+              <div class="w-full flex items-center justify-between">
+                <span class="inline-flex items-center justify-center w-11 h-11 rounded bg-surface-container-low">
+                  <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                    <rect x="4" y="5" width="20" height="18" rx="3" fill="#CCF0EC" stroke="#0B6A68" stroke-width="1.5"></rect>
+                    <circle cx="10" cy="11" r="2.2" fill="#FF9F43"></circle><circle cx="18" cy="11" r="2.2" fill="#FF9F43"></circle>
+                    <circle cx="10" cy="17" r="2.2" fill="#10B981"></circle><circle cx="18" cy="17" r="2.2" fill="#10B981"></circle>
+                  </svg>
+                </span>
+                <span class="selected-pill hidden items-center gap-xs px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[13px]" aria-hidden="true">check</span>
+                  <span data-design-text-token="label-sm">Selected</span>
+                </span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Tablets &amp; Capsules</span>
+                <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Blister strips &amp; pills</span>
+              </div>
+            </button>
+
+            <button type="button" data-form="syrups" aria-pressed="true" class="form-card h-full rounded-md border-2 border-primary bg-surface p-lg shadow-sm flex flex-col items-start justify-between gap-md text-left transition-colors duration-state-change">
+              <div class="w-full flex items-center justify-between gap-xs">
+                <span class="inline-flex items-center justify-center w-11 h-11 rounded bg-primary-container">
+                  <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                    <rect x="10" y="3" width="6" height="3" rx="1" fill="#0B6A68"></rect>
+                    <path d="M9 7H17L19 11V23C19 24.1 18.1 25 17 25H9C7.9 25 7 24.1 7 23V11L9 7Z" fill="#FF9F43" stroke="#0B6A68" stroke-width="1.5"></path>
+                    <rect x="9" y="13" width="8" height="6" rx="1" fill="#FFFFFF"></rect>
+                    <path d="M21 18H25L24 24H22L21 18Z" fill="#CCF0EC" stroke="#0B6A68" stroke-width="1.2"></path>
+                  </svg>
+                </span>
+                <span class="selected-pill inline-flex items-center gap-xs px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[13px]" aria-hidden="true">check</span>
+                  <span data-design-text-token="label-sm">Selected</span>
+                </span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span class="font-title text-title-md text-primary" data-design-text-token="title-md">Liquid Syrups</span>
+                <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Bottles &amp; measuring caps</span>
+              </div>
+            </button>
+
+            <button type="button" data-form="ointments" aria-pressed="false" class="form-card h-full rounded-md border border-outline-variant bg-surface p-lg shadow-sm flex flex-col items-start justify-between gap-md text-left transition-colors duration-state-change hover:bg-surface-container-low">
+              <div class="w-full flex items-center justify-between">
+                <span class="inline-flex items-center justify-center w-11 h-11 rounded bg-surface-container-low">
+                  <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                    <path d="M6 19L17 8L21 12L10 23H6V19Z" fill="#CCF0EC" stroke="#0B6A68" stroke-width="1.5"></path>
+                    <rect x="19" y="5" width="4" height="5" rx="1" transform="rotate(45 19 5)" fill="#FF9F43"></rect>
+                  </svg>
+                </span>
+                <span class="selected-pill hidden items-center gap-xs px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[13px]" aria-hidden="true">check</span>
+                  <span data-design-text-token="label-sm">Selected</span>
+                </span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Creams &amp; Ointments</span>
+                <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Squeeze tubes &amp; gels</span>
+              </div>
+            </button>
+
+            <button type="button" data-form="inhalers" aria-pressed="false" class="form-card h-full rounded-md border border-outline-variant bg-surface p-lg shadow-sm flex flex-col items-start justify-between gap-md text-left transition-colors duration-state-change hover:bg-surface-container-low">
+              <div class="w-full flex items-center justify-between">
+                <span class="inline-flex items-center justify-center w-11 h-11 rounded bg-surface-container-low">
+                  <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                    <path d="M11 5H17V17L21 20V23H11V5Z" fill="#D1FAE5" stroke="#0B6A68" stroke-width="1.5"></path>
+                    <rect x="12" y="3" width="4" height="3" rx="1" fill="#0B6A68"></rect>
+                    <path d="M6 10L9 13M7.5 11.5L4 15" stroke="#EF4444" stroke-width="1.5" stroke-linecap="round"></path>
+                  </svg>
+                </span>
+                <span class="selected-pill hidden items-center gap-xs px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[13px]" aria-hidden="true">check</span>
+                  <span data-design-text-token="label-sm">Selected</span>
+                </span>
+              </div>
+              <div class="flex flex-col gap-xs">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Inhalers &amp; Sharps</span>
+                <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Pumps &amp; capped syringes</span>
+              </div>
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <footer class="sticky bottom-0 z-20 bg-surface border-t border-outline-variant px-lg py-md shadow-sm">
+        <button type="button" data-nav="view-guide" class="w-full inline-flex items-center justify-center gap-sm min-h-[48px] px-xl py-md rounded-full bg-primary text-on-primary font-label text-label-lg shadow-sm transition-colors duration-state-change hover:opacity-95">
+          <span data-design-text-token="label-lg" id="cta-label">Find Safe Disposal Steps</span>
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+        </button>
+      </footer>
+    </div>
+
+    <!-- ==================== VIEW 2: FORM-SPECIFIC DISPOSAL GUIDE ==================== -->
+    <div id="view-guide" hidden class="screen-view min-h-screen flex flex-col">
+      <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-lg py-md flex flex-col gap-sm shadow-sm">
+        <div class="flex items-center gap-md">
+          <button type="button" data-nav="view-home" aria-label="Back to Home" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-low text-on-surface border border-outline-variant shrink-0 hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+          </button>
+          <div class="flex flex-col gap-xs min-w-0">
+            <h1 id="guide-title" class="font-headline text-title-lg text-on-surface text-balance" data-design-text-token="title-lg">Liquid Syrups — Disposal Guide</h1>
+            <div>
+              <span role="status" class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-sm">CDSCO &amp; CPCB Guidelines</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-xs pt-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Step 1 of 3: Preparation</span>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Next: Find Drop-Off</span>
+          </div>
+          <div class="grid grid-cols-3 gap-xs">
+            <span class="h-2 rounded-full bg-primary"></span>
+            <span class="h-2 rounded-full bg-surface-container-high"></span>
+            <span class="h-2 rounded-full bg-surface-container-high"></span>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 px-lg py-lg pb-3xl flex flex-col gap-lg">
+        <div class="rounded-md bg-surface border border-outline-variant shadow-sm overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDEuOeMDH8Ry7jH2BsR2agiz8lvZrdJEGROGSowqUK_2O4ykwKMj7R1DAp1lq5M3lmG6diTFCpewGrEZrWn5qqxnSsyzuWQEx1RHnz2SZXwRQS2ynVYHqrx1aZE0z1bwcsgyqCrkY2hGd5h0t1tO5TX3gHfN36zXCZpsz7j30CFEDOyw8E89515QwrujCXyYlaND8WvEAVr-nd1fNi2OmfSRwovwZ53kgPppwzfXEQM0iX8HgObGqtmGQdFFqadPA" alt="Caregiver handling medicine safely" class="w-full h-32 object-cover" data-stitch-original-src="58f6271b9c008241===../../images/syrup_caregiver_banner.jpg">
+        </div>
+
+        <section class="rounded-md border border-danger bg-danger-container p-lg shadow-sm flex flex-col gap-md">
+          <header class="flex items-center gap-sm">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface text-on-danger-container border border-danger shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+            </span>
+            <h2 class="font-headline text-title-md text-on-danger-container" data-design-text-token="title-md">NEVER DO THIS</h2>
+          </header>
+
+          <ul class="flex flex-col gap-md">
+            <li class="flex items-center gap-md rounded-sm bg-surface/80 p-sm">
+              <svg width="36" height="36" viewBox="0 0 36 36" fill="none" class="shrink-0" aria-hidden="true">
+                <rect width="36" height="36" rx="8" fill="#FEE2E2"></rect>
+                <path d="M10 17H26V21C26 23.2 24.2 25 22 25H14C11.8 25 10 23.2 10 21V17Z" stroke="#991B1B" stroke-width="1.5"></path>
+                <path d="M12 12L24 24M24 12L12 24" stroke="#EF4444" stroke-width="2" stroke-linecap="round"></path>
+              </svg>
+              <p id="donot-1" class="font-body text-body-md text-on-danger-container text-pretty" data-design-text-token="body-md">
+                Do NOT pour down drains, sinks, or toilets (contaminates water).
+              </p>
+            </li>
+            <li class="flex items-center gap-md rounded-sm bg-surface/80 p-sm">
+              <svg width="36" height="36" viewBox="0 0 36 36" fill="none" class="shrink-0" aria-hidden="true">
+                <rect width="36" height="36" rx="8" fill="#FEE2E2"></rect>
+                <path d="M11 13H25L23.5 26H12.5L11 13Z" stroke="#991B1B" stroke-width="1.5"></path>
+                <path d="M9 11H27" stroke="#991B1B" stroke-width="1.5" stroke-linecap="round"></path>
+                <path d="M12 12L24 24M24 12L12 24" stroke="#EF4444" stroke-width="2" stroke-linecap="round"></path>
+              </svg>
+              <p id="donot-2" class="font-body text-body-md text-on-danger-container text-pretty" data-design-text-token="body-md">
+                Do NOT toss loose glass bottles in regular household trash.
+              </p>
+            </li>
+          </ul>
+        </section>
+
+        <section class="rounded-md border-2 border-primary bg-surface p-lg shadow-sm flex flex-col gap-md">
+          <header class="flex items-center gap-sm">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-success-container text-on-success-container shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+            </span>
+            <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">3 SAFE STEPS TO PREPARE</h2>
+          </header>
+
+          <ol class="flex flex-col gap-md">
+            <li class="flex items-start gap-md">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-primary-container text-on-primary-container font-label text-label-md tabular-nums shrink-0 mt-xs" data-design-text-token="label-md">1</span>
+              <div class="flex flex-col gap-xs">
+                <span id="step-t1" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Keep Sealed</span>
+                <p id="step-d1" class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Ensure the bottle cap is tightly closed to prevent leakage.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-md">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-primary-container text-on-primary-container font-label text-label-md tabular-nums shrink-0 mt-xs" data-design-text-token="label-md">2</span>
+              <div class="flex flex-col gap-xs">
+                <span id="step-t2" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Deface Label</span>
+                <p id="step-d2" class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Scratch out patient name &amp; prescription details for privacy.</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-md">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-primary-container text-on-primary-container font-label text-label-md tabular-nums shrink-0 mt-xs" data-design-text-token="label-md">3</span>
+              <div class="flex flex-col gap-xs">
+                <span id="step-t3" class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Safe Storage</span>
+                <p id="step-d3" class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Keep sealed in a secure bag, out of reach of children until drop-off.</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <div class="rounded-md bg-surface border border-outline-variant p-md flex items-center gap-sm shadow-sm">
+          <span class="material-symbols-outlined text-[20px] text-primary shrink-0" aria-hidden="true">local_pharmacy</span>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Need medical advice on a prescription? Consult your doctor or pharmacist.
+          </p>
+        </div>
+      </main>
+
+      <footer class="sticky bottom-0 z-20 bg-surface border-t border-outline-variant px-lg py-md shadow-sm">
+        <button type="button" data-nav="view-lookup" class="w-full inline-flex items-center justify-center gap-sm min-h-[48px] px-xl py-md rounded-full bg-primary text-on-primary font-label text-label-lg shadow-sm transition-colors duration-state-change hover:opacity-95">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">location_on</span>
+          <span data-design-text-token="label-lg">Find Nearest Drop-Off Points in 700156</span>
+        </button>
+      </footer>
+    </div>
+
+    <!-- ==================== VIEW 3: DROP-OFF MAP & LIST ==================== -->
+    <div id="view-lookup" hidden class="screen-view min-h-screen flex flex-col">
+      <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-lg py-md flex flex-col gap-md shadow-sm">
+        <div class="flex items-center gap-md">
+          <button type="button" data-nav="view-guide" aria-label="Back to Disposal Guide" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-low text-on-surface border border-outline-variant shrink-0 hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+          </button>
+          <div class="flex flex-col">
+            <h1 class="font-headline text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">Drop-Off Points near 700156</h1>
+            <span id="lookup-subtitle" class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">New Town, Kolkata • Liquid Syrups</span>
+          </div>
+        </div>
+
+        <div role="group" aria-label="Filter drop-off points" class="flex items-center gap-sm flex-wrap">
+          <button type="button" data-filter="all" class="filter-chip inline-flex items-center gap-xs min-h-[36px] px-md py-xs rounded-full bg-primary-container text-on-primary-container border border-primary/30 font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">near_me</span>
+            <span data-design-text-token="label-md">Nearest (3)</span>
+          </button>
+          <button type="button" data-filter="open" class="filter-chip inline-flex items-center gap-xs min-h-[36px] px-md py-xs rounded-full border border-outline-variant bg-surface text-on-surface-variant font-label text-label-md hover:bg-surface-container-low transition-colors duration-state-change">
+            <span class="w-2.5 h-2.5 rounded-full bg-success shrink-0"></span>
+            <span data-design-text-token="label-md">Open Now</span>
+          </button>
+          <button type="button" data-filter="syrups" class="filter-chip inline-flex items-center gap-xs min-h-[36px] px-md py-xs rounded-full border border-outline-variant bg-surface text-on-surface-variant font-label text-label-md hover:bg-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">science</span>
+            <span id="filter-form-label" data-design-text-token="label-md">Accepts Syrups</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 px-lg py-lg pb-2xl flex flex-col gap-lg">
+        <section aria-label="Map of drop-off points in New Town, Kolkata" class="rounded-md bg-surface border border-outline-variant shadow-sm overflow-hidden">
+          <div class="relative">
+            <svg viewBox="0 0 358 190" class="w-full h-48 block" role="img" aria-label="New Town Kolkata map">
+              <rect width="358" height="190" fill="#F3FAF8"></rect>
+              <path d="M245 12 C285 8, 330 20, 348 52 L348 92 C310 95, 275 82, 250 64 Z" fill="#D1FAE5"></path>
+              <path d="M12 128 L78 120 L86 176 L12 178 Z" fill="#D1FAE5"></path>
+              <path d="M0 165 Q120 155 210 175 T358 168 L358 190 L0 190 Z" fill="#CCF0EC"></path>
+              <path d="M0 38 L358 52" stroke="#FFFFFF" stroke-width="5"></path>
+              <path d="M0 86 L358 76" stroke="#FFFFFF" stroke-width="4"></path>
+              <path d="M0 132 L358 122" stroke="#FFFFFF" stroke-width="5"></path>
+              <path d="M62 0 L74 190" stroke="#FFFFFF" stroke-width="4"></path>
+              <path d="M168 0 L156 190" stroke="#FFFFFF" stroke-width="4"></path>
+              <path d="M268 0 L282 190" stroke="#FFFFFF" stroke-width="5"></path>
+              <path d="M112 0 L132 190" stroke="#FFFFFF" stroke-width="11"></path>
+              <path d="M112 0 L132 190" stroke="#DCECE8" stroke-width="1.5" stroke-dasharray="6 5"></path>
+              <circle cx="122" cy="82" r="11" fill="#F3FAF8" stroke="#FFFFFF" stroke-width="5"></circle>
+              <path d="M68 96 L122 82 L180 78 L234 68" stroke="#0B6A68" stroke-width="3" stroke-dasharray="5 4" stroke-linecap="round" fill="none"></path>
+              <text x="182" y="24" font-family="Nunito, sans-serif" font-size="9" font-weight="700" fill="#677A78">Biswa Bangla Sarani</text>
+              <text x="268" y="48" font-family="Nunito, sans-serif" font-size="9" font-weight="700" fill="#065F46">Central Park</text>
+              <text x="18" y="152" font-family="Nunito, sans-serif" font-size="9" font-weight="700" fill="#065F46">Axis Mall</text>
+              <g transform="translate(68, 96)">
+                <circle cx="0" cy="0" r="14" fill="#0B6A68" fill-opacity="0.16"></circle>
+                <circle cx="0" cy="0" r="6" fill="#0B6A68" stroke="#FFFFFF" stroke-width="2"></circle>
+                <rect x="-18" y="10" width="36" height="15" rx="7.5" fill="#0B6A68"></rect>
+                <text x="0" y="20.5" text-anchor="middle" font-family="Nunito, sans-serif" font-size="8.5" font-weight="700" fill="#FFFFFF">You</text>
+              </g>
+              <g class="map-pin cursor-pointer" data-target="greencross-card" transform="translate(116, 46)">
+                <circle id="pin1-circle" cx="0" cy="0" r="13" fill="#FEE2E2" stroke="#EF4444" stroke-width="2.2"></circle>
+                <text id="pin1-num" x="0" y="4" text-anchor="middle" font-family="Nunito, sans-serif" font-size="11" font-weight="800" fill="#991B1B">1</text>
+                <rect id="pin1-pill" x="16" y="-9" width="72" height="18" rx="9" fill="#FFFFFF" stroke="#EF4444" stroke-width="1"></rect>
+                <text id="pin1-label" x="52" y="3" text-anchor="middle" font-family="Nunito, sans-serif" font-size="8.5" font-weight="700" fill="#991B1B">Full • 0.4 km</text>
+              </g>
+              <g class="map-pin cursor-pointer" data-target="healthplus-card" transform="translate(234, 68)">
+                <circle cx="0" cy="0" r="14" fill="#10B981" stroke="#FFFFFF" stroke-width="2.5"></circle>
+                <text x="0" y="4" text-anchor="middle" font-family="Nunito, sans-serif" font-size="11" font-weight="800" fill="#FFFFFF">2</text>
+                <rect x="-44" y="17" width="88" height="18" rx="9" fill="#FFFFFF" stroke="#10B981" stroke-width="1"></rect>
+                <text x="0" y="29" text-anchor="middle" font-family="Nunito, sans-serif" font-size="8.5" font-weight="700" fill="#065F46">Open • 1.1 km</text>
+              </g>
+              <g class="map-pin cursor-pointer" data-target="ward14-card" transform="translate(292, 128)">
+                <circle cx="0" cy="0" r="13" fill="#D1FAE5" stroke="#10B981" stroke-width="2.2"></circle>
+                <text x="0" y="4" text-anchor="middle" font-family="Nunito, sans-serif" font-size="11" font-weight="800" fill="#065F46">3</text>
+              </g>
+            </svg>
+            <div class="absolute top-sm left-sm inline-flex items-center gap-xs px-sm py-xs rounded-full bg-surface border border-outline-variant shadow-sm">
+              <span class="material-symbols-outlined text-[14px] text-primary" aria-hidden="true">my_location</span>
+              <span class="font-label text-label-sm text-on-surface tabular-nums" data-design-text-token="label-sm">New Town • 700156</span>
+            </div>
+          </div>
+          <div class="px-md py-sm bg-surface-container-low border-t border-outline-variant flex items-center justify-between gap-sm">
+            <div class="flex items-center gap-md">
+              <span class="inline-flex items-center gap-xs font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-danger shrink-0"></span>
+                <span id="legend-full">Bin Full (1)</span>
+              </span>
+              <span class="inline-flex items-center gap-xs font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-success shrink-0"></span>
+                <span id="legend-open">Open (2)</span>
+              </span>
+            </div>
+            <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Tap pin to jump</span>
+          </div>
+        </section>
+
+        <!-- Card 1: GreenCross -->
+        <article id="greencross-card" data-open="false" data-syrups="true" class="location-card rounded-md border border-danger bg-surface p-lg shadow-sm flex flex-col gap-md">
+          <header class="flex flex-col gap-sm">
+            <div class="flex flex-col gap-xs">
+              <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">GreenCross Pharmacy &amp; Wellness</h2>
+              <span class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">0.4 km away • Axis Mall</span>
+            </div>
+            <div>
+              <span id="greencross-badge" role="status" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-danger-container text-on-danger-container font-label text-label-sm">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">warning</span>
+                <span data-design-text-token="label-sm">BIN FULL — TEMPORARILY UNAVAILABLE</span>
+              </span>
+            </div>
+          </header>
+          <p id="greencross-alert" class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Drop-off container at capacity. Pickup scheduled for tomorrow.
+          </p>
+          <footer id="greencross-footer">
+            <button type="button" data-nav="view-recovery" class="w-full inline-flex items-center justify-center gap-sm min-h-[44px] px-lg py-sm rounded-full border-2 border-warning bg-warning-container text-on-warning-container font-label text-label-md hover:opacity-95 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">warning</span>
+              <span data-design-text-token="label-md">See Recovery &amp; Safe Fallback Options</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Card 2: HealthPlus -->
+        <article id="healthplus-card" data-open="true" data-syrups="true" class="location-card rounded-md border-2 border-success bg-surface p-lg shadow-sm flex flex-col gap-md">
+          <header class="flex flex-col gap-sm">
+            <div class="flex flex-col gap-xs">
+              <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">HealthPlus Take-Back Counter</h2>
+              <span class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">1.1 km away • Action Area I</span>
+            </div>
+            <div>
+              <span role="status" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-success shrink-0"></span>
+                <span data-design-text-token="label-sm">Open • Accepting Medicines</span>
+              </span>
+            </div>
+          </header>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Open till 9:00 PM • Accepts: Syrups, Tablets, Ointments
+          </p>
+          <footer>
+            <button type="button" id="directions-btn" class="w-full inline-flex items-center justify-center gap-sm min-h-[48px] px-xl py-md rounded-full bg-primary text-on-primary font-label text-label-lg hover:opacity-95 transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Navigate (1.1 km)</span>
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+            </button>
+            <div id="directions-preview" hidden class="mt-md rounded-sm bg-mint-surface border border-primary/30 p-md flex flex-col gap-xs">
+              <span class="font-label text-label-md text-on-mint-surface" data-design-text-token="label-md">Action Area I, New Town (6 min drive)</span>
+              <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Look for the green &amp; teal Take-Back Counter inside.</span>
+            </div>
+          </footer>
+        </article>
+
+        <!-- Card 3: Ward 14 -->
+        <article id="ward14-card" data-open="true" data-syrups="true" class="location-card rounded-md border border-outline-variant bg-surface p-lg shadow-sm flex flex-col gap-md">
+          <header class="flex flex-col gap-sm">
+            <div class="flex flex-col gap-xs">
+              <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Ward 14 Civic Health Center</h2>
+              <span class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">1.8 km away • Community Hall</span>
+            </div>
+            <div>
+              <span role="status" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-success shrink-0"></span>
+                <span data-design-text-token="label-sm">Open • Accepting Medicines</span>
+              </span>
+            </div>
+          </header>
+          <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">
+            10:00 AM – 5:00 PM • Municipal Collection Point
+          </p>
+        </article>
+      </main>
+    </div>
+
+    <!-- ==================== VIEW 4: RECOVERY & SAFE FALLBACK ==================== -->
+    <div id="view-recovery" hidden class="screen-view min-h-screen flex flex-col">
+      <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-lg py-md flex items-center gap-md shadow-sm">
+        <button type="button" data-nav="view-lookup" aria-label="Back to Drop-Off Points" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-container-low text-on-surface border border-outline-variant shrink-0 hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </button>
+        <h1 class="font-headline text-title-lg text-on-surface text-balance" data-design-text-token="title-lg">Alternative &amp; Fallback Safe Options</h1>
+      </header>
+
+      <main class="flex-1 px-lg py-lg pb-3xl flex flex-col gap-lg">
+        <div role="alert" class="flex items-start gap-md rounded-md border border-warning bg-warning-container p-md text-on-warning-container shadow-sm">
+          <span class="material-symbols-outlined text-[22px] shrink-0 mt-xs" aria-hidden="true">warning</span>
+          <p class="font-body text-body-md text-pretty" data-design-text-token="body-md">
+            GreenCross Pharmacy bin is currently full. Please do not discard medicines in household waste. Try these safe recovery options:
+          </p>
+        </div>
+
+        <section class="rounded-md border-2 border-success bg-surface p-lg shadow-sm flex flex-col gap-md">
+          <header class="flex flex-col gap-xs">
+            <div class="flex items-center justify-between gap-sm">
+              <span class="inline-flex items-center gap-xs font-label text-label-sm text-on-success-container bg-success-container px-sm py-xs rounded-full" data-design-text-token="label-sm">Recommended</span>
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">6 mins drive</span>
+            </div>
+            <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Next Nearest Verified Drop-Off Point</h2>
+          </header>
+
+          <p class="font-body text-body-lg text-on-surface tabular-nums" data-design-text-token="body-lg">
+            HealthPlus Take-Back Counter (1.1 km away • Open till 9:00 PM)
+          </p>
+
+          <div class="rounded-sm border border-outline-variant overflow-hidden bg-surface-container-low">
+            <svg viewBox="0 0 320 104" class="w-full h-28 block" role="img" aria-label="Route from GreenCross Pharmacy to HealthPlus Take-Back Counter">
+              <rect width="320" height="104" fill="#F3FAF8"></rect>
+              <path d="M0 32 L320 42" stroke="#FFFFFF" stroke-width="6"></path>
+              <path d="M0 72 L320 64" stroke="#FFFFFF" stroke-width="5"></path>
+              <path d="M88 0 L98 104" stroke="#FFFFFF" stroke-width="6"></path>
+              <path d="M225 0 L218 104" stroke="#FFFFFF" stroke-width="6"></path>
+              <path d="M44 58 Q115 26 266 40" stroke="#0B6A68" stroke-width="3.5" stroke-dasharray="6 4" stroke-linecap="round" fill="none"></path>
+              <circle cx="44" cy="58" r="8" fill="#EF4444" stroke="#FFFFFF" stroke-width="2"></circle>
+              <rect x="12" y="14" width="78" height="18" rx="9" fill="#FEE2E2" stroke="#EF4444" stroke-width="1"></rect>
+              <text x="51" y="26" text-anchor="middle" font-family="Nunito, sans-serif" font-size="9" font-weight="700" fill="#991B1B">GreenCross (Full)</text>
+              <circle cx="266" cy="40" r="9" fill="#10B981" stroke="#FFFFFF" stroke-width="2"></circle>
+              <rect x="218" y="14" width="90" height="18" rx="9" fill="#D1FAE5" stroke="#10B981" stroke-width="1"></rect>
+              <text x="263" y="26" text-anchor="middle" font-family="Nunito, sans-serif" font-size="9" font-weight="700" fill="#065F46">HealthPlus (Open)</text>
+              <rect x="49" y="72" width="222" height="22" rx="11" fill="#FFFFFF" stroke="#C2D6D2" stroke-width="1"></rect>
+              <text x="160" y="86.5" text-anchor="middle" font-family="Nunito, sans-serif" font-size="11" font-weight="700" fill="#065F46">6 mins drive • Open &amp; Accepting Syrups</text>
+            </svg>
+          </div>
+
+          <footer>
+            <button type="button" id="nav-alt-btn" class="w-full inline-flex items-center justify-center gap-sm min-h-[48px] px-xl py-md rounded-full bg-primary text-on-primary font-label text-label-lg hover:opacity-95 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">explore</span>
+              <span data-design-text-token="label-lg">Get Directions &amp; Go There Now</span>
+            </button>
+            <p id="nav-alt-msg" hidden class="mt-sm font-body text-body-md text-on-success-container" data-design-text-token="body-md">
+              Navigation started: 1.1 km via Action Area I Main Rd.
+            </p>
+          </footer>
+        </section>
+
+        <section class="rounded-md border border-outline-variant bg-surface p-lg shadow-sm flex flex-col gap-md">
+          <header class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">home</span>
+            <h2 class="font-title text-title-md text-on-surface text-balance" data-design-text-token="title-md">If you cannot travel today: Safe Home Storage Checklist</h2>
+          </header>
+
+          <div class="flex flex-col gap-md">
+            <label class="flex items-center gap-md p-sm rounded-sm bg-surface-container-low cursor-pointer">
+              <input type="checkbox" checked class="h-5 w-5 rounded border-outline-variant text-primary focus:ring-primary">
+              <span class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">Store in a tightly capped leak-proof pouch</span>
+            </label>
+            <label class="flex items-center gap-md p-sm rounded-sm bg-surface-container-low cursor-pointer">
+              <input type="checkbox" checked class="h-5 w-5 rounded border-outline-variant text-primary focus:ring-primary">
+              <span class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">Keep in a high, locked cabinet away from kids and pets</span>
+            </label>
+            <div class="pt-xs border-t border-outline-variant">
+              <label class="w-full flex items-center justify-between gap-md cursor-pointer">
+                <span class="inline-flex items-center gap-xs font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+                  <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">notifications_active</span>
+                  <span>Notify me when GreenCross bin has space</span>
+                </span>
+                <button type="button" id="notify-toggle" role="switch" aria-checked="true" class="relative inline-flex h-7 w-12 shrink-0 items-center rounded-full bg-primary p-xs transition-colors duration-state-change">
+                  <span class="toggle-thumb inline-block h-5 w-5 translate-x-5 rounded-full bg-surface transition-transform duration-state-change"></span>
+                </button>
+              </label>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="sticky bottom-0 z-20 bg-surface border-t border-outline-variant px-lg py-md shadow-sm">
+        <button type="button" data-nav="view-home" class="w-full inline-flex items-center justify-center gap-sm min-h-[48px] px-xl py-md rounded-full bg-primary text-on-primary font-label text-label-lg hover:opacity-95 transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Confirm &amp; Return to Home Screen</span>
+        </button>
+      </footer>
+    </div>
+
+    <!-- ==================== VIEW 5: OPERATOR DASHBOARD ==================== -->
+    <div id="view-operator" hidden class="screen-view min-h-screen flex flex-col">
+      <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-lg py-md flex flex-col gap-sm shadow-sm">
+        <div class="flex items-center justify-between gap-sm">
+          <span class="font-headline text-title-md text-on-surface text-balance" data-design-text-token="title-md">SafeDrop MedGuide — Operator Dashboard</span>
+          <button type="button" id="notif-bell-btn" aria-label="Notifications" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-low text-on-surface border border-outline-variant shrink-0 hover:bg-surface-container">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+          </button>
+        </div>
+
+        <nav aria-label="Role switcher" class="inline-flex self-start items-center rounded-full bg-surface-container p-xs border border-outline-variant">
+          <button type="button" data-nav="view-home" class="inline-flex items-center gap-xs px-md py-xs rounded-full text-on-surface-variant font-label text-label-sm hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">person</span>
+            <span>Caregiver</span>
+          </button>
+          <span class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">storefront</span>
+            <span>Operator</span>
+          </span>
+        </nav>
+
+        <div id="notif-drawer" hidden class="rounded-sm bg-warning-container border border-warning p-sm text-on-warning-container font-body text-body-md">
+          Pickup #BMW-904 confirmed for Tomorrow, 10:30 AM.
+        </div>
+      </header>
+
+      <main class="flex-1 px-lg py-lg pb-2xl flex flex-col gap-lg">
+        <section class="rounded-md bg-surface border border-outline-variant shadow-sm overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAtltys7GvCA2xslxL9G2P_dsgELGDnQNJpOwp0wqVzQlp4BIeim0C--nmyPr43nsI_Xf6gc_Q-ib5yO5DKARIrlwz8RWsoqvKUTOHLQPGSW3pRjMTGANIcHSkycDYV0uR0cvP4eWyHxC9hUd1MG0ieYonUB66MAMUY14EPFH5wwXYmF-vTLP2USJ-2EcO3kThO-EQUrLKxFzwmEEPJeAEPzOIQPVVMRPQB3doezQcRS_f1XINkB0BaItytStKhMg6Wt5HZ" alt="GreenCross Pharmacy take-back counter" class="w-full h-28 object-cover" data-stitch-original-src="e6803697d4705447===../../images/greencross_pharmacy_counter.jpg">
+          <div class="p-md flex items-center justify-between gap-sm">
+            <div>
+              <h1 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">GreenCross Pharmacy</h1>
+              <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">PIN 700156 • New Town, Kolkata</p>
+            </div>
+            <span class="inline-flex items-center px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Verified</span>
+          </div>
+        </section>
+
+        <section class="rounded-md border border-outline-variant bg-surface p-lg shadow-sm flex flex-col gap-md">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Bin Status Switcher</h2>
+          <div role="radiogroup" aria-label="Bin availability status" class="flex flex-col gap-sm">
+            <button type="button" data-status="full" role="radio" aria-checked="true" class="status-option w-full min-h-[48px] px-lg py-sm rounded border-2 border-danger bg-danger-container flex items-center justify-between gap-sm text-left transition-colors duration-state-change">
+              <span class="flex items-center gap-sm">
+                <span class="w-3 h-3 rounded-full bg-danger shrink-0"></span>
+                <span class="font-label text-label-md text-on-danger-container" data-design-text-token="label-md">Bin Full — Collection Scheduled</span>
+              </span>
+              <span class="material-symbols-outlined text-[20px] text-on-danger-container" aria-hidden="true">warning</span>
+            </button>
+
+            <div class="grid grid-cols-2 gap-sm">
+              <button type="button" data-status="accepting" role="radio" aria-checked="false" class="status-option min-h-[44px] px-md py-sm rounded border border-outline-variant bg-surface-container-low flex items-center gap-xs text-left transition-colors duration-state-change hover:bg-surface-container">
+                <span class="w-2.5 h-2.5 rounded-full bg-success shrink-0"></span>
+                <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Accepting Medicines</span>
+              </button>
+
+              <button type="button" data-status="closed" role="radio" aria-checked="false" class="status-option min-h-[44px] px-md py-sm rounded border border-outline-variant bg-surface-container-low flex items-center gap-xs text-left transition-colors duration-state-change hover:bg-surface-container">
+                <span class="w-2.5 h-2.5 rounded-full bg-outline shrink-0"></span>
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Closed</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="rounded-md border border-outline-variant bg-surface p-lg shadow-sm flex items-center gap-lg">
+          <div class="relative w-20 h-20 shrink-0 flex items-center justify-center">
+            <svg viewBox="0 0 80 80" class="w-20 h-20 -rotate-90" aria-hidden="true">
+              <circle cx="40" cy="40" r="32" stroke="#E8F5F1" stroke-width="8" fill="none"></circle>
+              <circle id="gauge-ring" cx="40" cy="40" r="32" stroke="#EF4444" stroke-width="8" stroke-dasharray="201" stroke-dashoffset="0" stroke-linecap="round" fill="none"></circle>
+            </svg>
+            <span id="gauge-pct" class="absolute font-headline text-label-lg text-on-danger-container tabular-nums" data-design-text-token="label-lg">100%</span>
+          </div>
+          <div class="flex flex-col gap-xs min-w-0">
+            <span id="gauge-title" class="font-title text-title-md text-on-danger-container" data-design-text-token="title-md">100% FULL</span>
+            <span id="gauge-sub" class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">Capacity: 25 kg / 25 kg reached</span>
+            <span class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Auto-notified waste collector (Biomedical Waste Logistics).</span>
+          </div>
+        </section>
+
+        <section class="rounded-md border border-outline-variant bg-surface p-lg shadow-sm flex flex-col gap-md">
+          <header class="flex flex-col gap-xs">
+            <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Scheduled Clearance</h2>
+            <p id="pickup-status-text" class="font-body text-body-md text-on-warning-container bg-warning-container px-sm py-xs rounded-sm inline-block tabular-nums" data-design-text-token="body-md">
+              Tomorrow, 10:30 AM • Pickup ID #BMW-904
+            </p>
+          </header>
+          <footer class="flex flex-col gap-sm">
+            <button type="button" id="clear-bin-btn" class="w-full inline-flex items-center justify-center gap-sm min-h-[48px] px-xl py-md rounded-full bg-primary text-on-primary font-label text-label-lg hover:opacity-95 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bolt</span>
+              <span data-design-text-token="label-lg">Mark Cleared &amp; Reopen Bin</span>
+            </button>
+            <button type="button" data-nav="view-lookup" class="w-full inline-flex items-center justify-center gap-xs min-h-[44px] px-lg py-sm rounded-full border border-outline-variant bg-surface-container-low text-primary font-label text-label-md hover:bg-surface-container">
+              <span data-design-text-token="label-md">Preview Live Status on Caregiver Lookup</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </button>
+          </footer>
+        </section>
+
+        <p class="font-body text-body-md text-on-surface-variant text-center px-sm" data-design-text-token="body-md">
+          Operator view: Keeping drop-off status live protects your community.
+        </p>
+      </main>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const views = document.querySelectorAll('.screen-view');
+      function showView(id) {
+        views.forEach((v) => {
+          v.hidden = v.id !== id;
+        });
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      document.querySelectorAll('[data-nav]').forEach((el) => {
+        el.addEventListener('click', () => {
+          showView(el.dataset.nav);
+        });
+      });
+
+      const guides = {
+        tablets: {
+          title: 'Tablets & Capsules — Disposal Guide',
+          subtitle: 'New Town, Kolkata • Tablets & Capsules',
+          filter: 'Accepts Tablets',
+          donot1: 'Do NOT flush leftover tablets or capsules down the toilet.',
+          donot2: 'Do NOT crush pills or throw loose blister strips in open bins.',
+          s1t: 'Keep in Blister Pack', s1d: 'Leave unused tablets inside their original foil strips.',
+          s2t: 'Deface Label', s2d: 'Scratch out patient name & prescription details for privacy.',
+          s3t: 'Safe Storage', s3d: 'Place strips in a sealed pouch away from children until drop-off.'
+        },
+        syrups: {
+          title: 'Liquid Syrups — Disposal Guide',
+          subtitle: 'New Town, Kolkata • Liquid Syrups',
+          filter: 'Accepts Syrups',
+          donot1: 'Do NOT pour down drains, sinks, or toilets (contaminates water).',
+          donot2: 'Do NOT toss loose glass bottles in regular household trash.',
+          s1t: 'Keep Sealed', s1d: 'Ensure the bottle cap is tightly closed to prevent leakage.',
+          s2t: 'Deface Label', s2d: 'Scratch out patient name & prescription details for privacy.',
+          s3t: 'Safe Storage', s3d: 'Keep sealed in a secure bag, out of reach of children until drop-off.'
+        },
+        ointments: {
+          title: 'Creams & Ointments — Disposal Guide',
+          subtitle: 'New Town, Kolkata • Creams & Ointments',
+          filter: 'Accepts Ointments',
+          donot1: 'Do NOT squeeze leftover creams into sinks or drains.',
+          donot2: 'Do NOT puncture pressurized or foil ointment tubes.',
+          s1t: 'Cap Tightly', s1d: 'Keep the screw cap firmly closed on the tube.',
+          s2t: 'Deface Label', s2d: 'Remove or black out personal prescription details.',
+          s3t: 'Seal in Bag', s3d: 'Store in a leak-proof pouch until drop-off.'
+        },
+        inhalers: {
+          title: 'Inhalers & Sharps — Disposal Guide',
+          subtitle: 'New Town, Kolkata • Inhalers & Sharps',
+          filter: 'Accepts Inhalers',
+          donot1: 'Do NOT puncture, crush, or incinerate inhaler canisters.',
+          donot2: 'Do NOT discard uncapped needles or syringes in household trash.',
+          s1t: 'Cap & Secure', s1d: 'Ensure mouthpiece caps and needle shields are locked in place.',
+          s2t: 'Rigid Container', s2d: 'Place sharps inside a puncture-proof rigid container.',
+          s3t: 'Verified Drop-Off', s3d: 'Hand directly to a CPCB-authorized pharmacy or civic counter.'
+        }
+      };
+
+      const formCards = document.querySelectorAll('.form-card');
+      formCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          formCards.forEach((c) => {
+            c.setAttribute('aria-pressed', 'false');
+            c.classList.remove('border-2', 'border-primary');
+            c.classList.add('border', 'border-outline-variant');
+            const pill = c.querySelector('.selected-pill');
+            pill.classList.remove('inline-flex');
+            pill.classList.add('hidden');
+            c.querySelector('.font-title').classList.replace('text-primary', 'text-on-surface');
+          });
+          card.setAttribute('aria-pressed', 'true');
+          card.classList.remove('border', 'border-outline-variant');
+          card.classList.add('border-2', 'border-primary');
+          const pill = card.querySelector('.selected-pill');
+          pill.classList.remove('hidden');
+          pill.classList.add('inline-flex');
+          card.querySelector('.font-title').classList.replace('text-on-surface', 'text-primary');
+
+          const g = guides[card.dataset.form] || guides.syrups;
+          document.getElementById('guide-title').textContent = g.title;
+          document.getElementById('lookup-subtitle').textContent = g.subtitle;
+          document.getElementById('filter-form-label').textContent = g.filter;
+          document.getElementById('donot-1').textContent = g.donot1;
+          document.getElementById('donot-2').textContent = g.donot2;
+          document.getElementById('step-t1').textContent = g.s1t;
+          document.getElementById('step-d1').textContent = g.s1d;
+          document.getElementById('step-t2').textContent = g.s2t;
+          document.getElementById('step-d2').textContent = g.s2d;
+          document.getElementById('step-t3').textContent = g.s3t;
+          document.getElementById('step-d3').textContent = g.s3d;
+        });
+      });
+
+      const translations = {
+        en: {
+          welcome: 'Secure Your Home — Safely Dispose Unused Medicines',
+          sub: 'Quick, local, and eco-friendly drop-off steps.',
+          disclaimer: 'For Safe Disposal Only • Not Medical Advice • Never start or stop prescribed medicines without consulting your doctor.',
+          step1: 'Your Area PIN Code',
+          step2: 'Select Medicine Form to Dispose',
+          cta: 'Find Safe Disposal Steps'
+        },
+        bn: {
+          welcome: 'আপনার ঘর সুরক্ষিত রাখুন — অব্যবহৃত ওষুধ নিরাপদে নিষ্পত্তি করুন',
+          sub: 'দ্রুত, স্থানীয় এবং পরিবেশবান্ধব ড্রপ-অফ ধাপ।',
+          disclaimer: 'শুধুমাত্র নিরাপদ নিষ্পত্তির জন্য • চিকিৎসকের পরামর্শ নয় • ডাক্তারের পরামর্শ ছাড়া ওষুধ শুরু বা বন্ধ করবেন না।',
+          step1: 'আপনার এলাকার পিন কোড',
+          step2: 'নিষ্পত্তির জন্য ওষুধের ধরন বেছে নিন',
+          cta: 'নিরাপদ নিষ্পত্তির ধাপ দেখুন'
+        },
+        hi: {
+          welcome: 'अपने घर को सुरक्षित रखें — बची हुई दवाएं सुरक्षित निपटाएं',
+          sub: 'त्वरित, स्थानीय और पर्यावरण-अनुकूल ड्रॉप-ऑफ़ चरण।',
+          disclaimer: 'केवल सुरक्षित निपटान के लिए • चिकित्सा सलाह नहीं • डॉक्टर से पूछे बिना कोई भी दवा शुरू या बंद न करें।',
+          step1: 'आपका क्षेत्र पिन कोड',
+          step2: 'निपटान के लिए दवा का रूप चुनें',
+          cta: 'सुरक्षित निपटान चरण खोजें'
+        }
+      };
+
+      const langBtns = document.querySelectorAll('.lang-btn');
+      langBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          langBtns.forEach((b) => {
+            b.classList.remove('bg-primary-container', 'text-on-primary-container');
+            b.classList.add('text-on-surface-variant');
+          });
+          btn.classList.remove('text-on-surface-variant');
+          btn.classList.add('bg-primary-container', 'text-on-primary-container');
+          const t = translations[btn.dataset.lang] || translations.en;
+          document.getElementById('welcome-heading').textContent = t.welcome;
+          document.getElementById('welcome-sub').textContent = t.sub;
+          document.getElementById('disclaimer-copy').textContent = t.disclaimer;
+          document.getElementById('step1-heading').textContent = t.step1;
+          document.getElementById('step2-heading').textContent = t.step2;
+          document.getElementById('cta-label').textContent = t.cta;
+        });
+      });
+
+      const gpsBtn = document.getElementById('gps-btn');
+      const pinInput = document.getElementById('pin-input');
+      const gpsStatus = document.getElementById('gps-status');
+      if (gpsBtn && pinInput) {
+        gpsBtn.addEventListener('click', () => {
+          pinInput.value = '700156 (New Town, Kolkata)';
+          gpsStatus.hidden = false;
+        });
+      }
+
+      const chips = document.querySelectorAll('.filter-chip');
+      const cards = document.querySelectorAll('.location-card');
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          chips.forEach((c) => {
+            c.classList.remove('bg-primary-container', 'text-on-primary-container', 'border-primary/30');
+            c.classList.add('border-outline-variant', 'bg-surface', 'text-on-surface-variant');
+          });
+          chip.classList.remove('border-outline-variant', 'bg-surface', 'text-on-surface-variant');
+          chip.classList.add('bg-primary-container', 'text-on-primary-container', 'border-primary/30');
+
+          const filter = chip.dataset.filter;
+          cards.forEach((card) => {
+            if (filter === 'all') card.hidden = false;
+            else if (filter === 'open') card.hidden = card.dataset.open !== 'true';
+            else if (filter === 'syrups') card.hidden = card.dataset.syrups !== 'true';
+          });
+        });
+      });
+
+      document.querySelectorAll('.map-pin').forEach((pin) => {
+        pin.addEventListener('click', () => {
+          const target = document.getElementById(pin.dataset.target);
+          if (target) {
+            target.hidden = false;
+            target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        });
+      });
+
+      document.getElementById('directions-btn').addEventListener('click', () => {
+        const p = document.getElementById('directions-preview');
+        p.hidden = !p.hidden;
+      });
+
+      document.getElementById('nav-alt-btn').addEventListener('click', () => {
+        document.getElementById('nav-alt-msg').hidden = false;
+      });
+
+      const toggle = document.getElementById('notify-toggle');
+      toggle.addEventListener('click', () => {
+        const isChecked = toggle.getAttribute('aria-checked') === 'true';
+        toggle.setAttribute('aria-checked', String(!isChecked));
+        const thumb = toggle.querySelector('.toggle-thumb');
+        if (!isChecked) {
+          toggle.classList.replace('bg-surface-container-high', 'bg-primary');
+          thumb.classList.add('translate-x-5');
+        } else {
+          toggle.classList.replace('bg-primary', 'bg-surface-container-high');
+          thumb.classList.remove('translate-x-5');
+        }
+      });
+
+      document.getElementById('notif-bell-btn').addEventListener('click', () => {
+        const d = document.getElementById('notif-drawer');
+        d.hidden = !d.hidden;
+      });
+
+      const options = document.querySelectorAll('.status-option');
+      const gaugeRing = document.getElementById('gauge-ring');
+      const gaugePct = document.getElementById('gauge-pct');
+      const gaugeTitle = document.getElementById('gauge-title');
+      const gaugeSub = document.getElementById('gauge-sub');
+      const pickupStatusText = document.getElementById('pickup-status-text');
+
+      function applyStatus(status) {
+        options.forEach((opt) => {
+          const isMatch = opt.dataset.status === status;
+          opt.setAttribute('aria-checked', String(isMatch));
+          opt.classList.remove('border-2', 'border-danger', 'bg-danger-container', 'border-success', 'bg-success-container', 'border-outline', 'bg-surface-container');
+          if (!isMatch) {
+            opt.classList.add('border', 'border-outline-variant');
+          } else if (status === 'accepting') {
+            opt.classList.remove('border', 'border-outline-variant');
+            opt.classList.add('border-2', 'border-success', 'bg-success-container');
+          } else if (status === 'full') {
+            opt.classList.remove('border', 'border-outline-variant');
+            opt.classList.add('border-2', 'border-danger', 'bg-danger-container');
+          } else {
+            opt.classList.remove('border', 'border-outline-variant');
+            opt.classList.add('border-2', 'border-outline', 'bg-surface-container');
+          }
+        });
+
+        const gcCard = document.getElementById('greencross-card');
+        const gcBadge = document.getElementById('greencross-badge');
+        const gcAlert = document.getElementById('greencross-alert');
+        const gcFooter = document.getElementById('greencross-footer');
+        const pin1Circle = document.getElementById('pin1-circle');
+        const pin1Num = document.getElementById('pin1-num');
+        const pin1Pill = document.getElementById('pin1-pill');
+        const pin1Label = document.getElementById('pin1-label');
+
+        if (status === 'accepting') {
+          gaugeRing.setAttribute('stroke', '#10B981');
+          gaugeRing.setAttribute('stroke-dashoffset', '190');
+          gaugePct.textContent = '0%';
+          gaugePct.className = 'absolute font-headline text-label-lg text-on-success-container tabular-nums';
+          gaugeTitle.textContent = 'OPEN & READY';
+          gaugeTitle.className = 'font-title text-title-md text-on-success-container';
+          gaugeSub.textContent = 'Capacity: 0 kg / 25 kg used';
+          pickupStatusText.textContent = 'Cleared • Ready for Community Drop-Offs';
+          pickupStatusText.className = 'font-body text-body-md text-on-success-container bg-success-container px-sm py-xs rounded-sm inline-block tabular-nums';
+
+          gcCard.dataset.open = 'true';
+          gcCard.classList.remove('border-danger');
+          gcCard.classList.add('border-2', 'border-success');
+          gcBadge.className = 'inline-flex items-center gap-xs px-md py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm';
+          gcBadge.innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-success shrink-0"></span><span data-design-text-token="label-sm">Open • Accepting Medicines</span>';
+          gcAlert.textContent = 'Bin cleared & accepting unused medicines.';
+          gcFooter.hidden = true;
+          pin1Circle.setAttribute('fill', '#D1FAE5');
+          pin1Circle.setAttribute('stroke', '#10B981');
+          pin1Num.setAttribute('fill', '#065F46');
+          pin1Pill.setAttribute('stroke', '#10B981');
+          pin1Label.setAttribute('fill', '#065F46');
+          pin1Label.textContent = 'Open • 0.4 km';
+          document.getElementById('legend-full').textContent = 'Bin Full (0)';
+          document.getElementById('legend-open').textContent = 'Open (3)';
+        } else if (status === 'full') {
+          gaugeRing.setAttribute('stroke', '#EF4444');
+          gaugeRing.setAttribute('stroke-dashoffset', '0');
+          gaugePct.textContent = '100%';
+          gaugePct.className = 'absolute font-headline text-label-lg text-on-danger-container tabular-nums';
+          gaugeTitle.textContent = '100% FULL';
+          gaugeTitle.className = 'font-title text-title-md text-on-danger-container';
+          gaugeSub.textContent = 'Capacity: 25 kg / 25 kg reached';
+          pickupStatusText.textContent = 'Tomorrow, 10:30 AM • Pickup ID #BMW-904';
+          pickupStatusText.className = 'font-body text-body-md text-on-warning-container bg-warning-container px-sm py-xs rounded-sm inline-block tabular-nums';
+
+          gcCard.dataset.open = 'false';
+          gcCard.classList.remove('border-2', 'border-success');
+          gcCard.classList.add('border', 'border-danger');
+          gcBadge.className = 'inline-flex items-center gap-xs px-md py-xs rounded-full bg-danger-container text-on-danger-container font-label text-label-sm';
+          gcBadge.innerHTML = '<span class="material-symbols-outlined text-[15px]" aria-hidden="true">warning</span><span data-design-text-token="label-sm">BIN FULL — TEMPORARILY UNAVAILABLE</span>';
+          gcAlert.textContent = 'Drop-off container at capacity. Pickup scheduled for tomorrow.';
+          gcFooter.hidden = false;
+          pin1Circle.setAttribute('fill', '#FEE2E2');
+          pin1Circle.setAttribute('stroke', '#EF4444');
+          pin1Num.setAttribute('fill', '#991B1B');
+          pin1Pill.setAttribute('stroke', '#EF4444');
+          pin1Label.setAttribute('fill', '#991B1B');
+          pin1Label.textContent = 'Full • 0.4 km';
+          document.getElementById('legend-full').textContent = 'Bin Full (1)';
+          document.getElementById('legend-open').textContent = 'Open (2)';
+        } else {
+          gaugeRing.setAttribute('stroke', '#677A78');
+          gaugePct.textContent = 'OFF';
+          gaugeTitle.textContent = 'CLOSED TODAY';
+          gaugeTitle.className = 'font-title text-title-md text-on-surface-variant';
+          gcCard.dataset.open = 'false';
+          gcBadge.className = 'inline-flex items-center gap-xs px-md py-xs rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm';
+          gcBadge.textContent = 'Closed Today';
+          gcFooter.hidden = false;
+        }
+      }
+
+      options.forEach((opt) => {
+        opt.addEventListener('click', () => applyStatus(opt.dataset.status));
+      });
+      document.getElementById('clear-bin-btn').addEventListener('click', () => applyStatus('accepting'));
+    })();
+  </script>
+
+
+</body></html>

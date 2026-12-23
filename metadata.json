@@ -1,0 +1,6 @@
+{
+  "name": "SafeDrop MedGuide",
+  "description": "Interactive guide for safely disposing unused medicines with local drop-off lookup, fallback recovery options, and live pharmacy bin status.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
